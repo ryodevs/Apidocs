@@ -445,6 +445,26 @@ export const endpoints: Endpoint[] = [
     },
   },
 
+  // ── Font Generator ───────────────────────────────────────────
+  {
+    id: 'font',
+    method: 'GET',
+    path: '/api/font',
+    title: 'Font Generator',
+    category: 'Tools',
+    responseType: 'text',
+    description:
+      'Convert text to different Unicode font styles (script, bold, normal). Perfect for social media bios, captions, and creative text.',
+    params: [
+      { name: 'text', type: 'string', required: true, description: 'Text to convert to fancy font', placeholder: 'Hello World' },
+      { name: 'style', type: 'string', required: false, description: 'Font style: normal, script, or bold', placeholder: 'script' },
+    ],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/font?text=Hello%20World&style=script`,
+      response: { status: 200, creator: 'NoyaAPI', result: '𝓗𝓮𝓵𝓵𝓸 𝓦𝓸𝓻𝓵𝓭', style: 'script', original: 'Hello World' },
+    },
+  },
+
   {
     id: 'news',
     method: 'GET',
