@@ -293,7 +293,34 @@ export const endpoints: Endpoint[] = [
       response: { status: 200, creator: 'RyodevAPI', result: { hd: 'https://...mp4', sd: 'https://...mp4' } },
     },
   },
-
+  {
+    id: 'twitter',
+    method: 'GET',
+    path: '/api/twitter',
+    title: 'Twitter / X Downloader',
+    category: 'Downloader',
+    responseType: 'text',
+    description: 'Fetch tweet data and download media (photos and videos) from Twitter/X posts. Supports both twitter.com and x.com URLs.',
+    params: [{ name: 'url', type: 'string', required: true, description: 'Tweet URL', placeholder: 'https://x.com/jack/status/20' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/twitter?url=https://x.com/jack/status/20`,
+      response: { status: 200, creator: 'RyodevAPI', result: { text: 'just setting up my twttr', author: { name: 'jack', screen_name: 'jack' }, photos: [], videos: [] } },
+    },
+  },
+  {
+    id: 'spotify',
+    method: 'GET',
+    path: '/api/spotify',
+    title: 'Spotify Info',
+    category: 'Downloader',
+    responseType: 'text',
+    description: 'Get Spotify track metadata (title, artist, thumbnail, embed) from a Spotify URL. Uses public oEmbed, no API key required.',
+    params: [{ name: 'url', type: 'string', required: true, description: 'Spotify track/album/playlist URL', placeholder: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/spotify?url=https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT`,
+      response: { status: 200, creator: 'RyodevAPI', result: { title: 'Never Gonna Give You Up', artist: 'Rick Astley', thumbnail_url: 'https://...' } },
+    },
+  },
   // ── Islamic ────────────────────────────────────────────────
   {
     id: 'quran',
