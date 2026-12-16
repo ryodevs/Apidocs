@@ -423,6 +423,28 @@ export const endpoints: Endpoint[] = [
       response: { status: 200, creator: 'NoyaAPI', result: { city: 'Jakarta', current: { temperature_2m: 30 } } },
     },
   },
+
+  // ── Exchange ───────────────────────────────────────────────
+  {
+    id: 'exchange',
+    method: 'GET',
+    path: '/api/exchange',
+    title: 'Currency Exchange',
+    category: 'Tools',
+    responseType: 'text',
+    description:
+      'Convert between different currencies using exchangerate.host. Free, no API key required.',
+    params: [
+      { name: 'from', type: 'string', required: true, description: 'Source currency code (e.g. usd, idr, eur)', placeholder: 'usd' },
+      { name: 'to', type: 'string', required: true, description: 'Target currency code (e.g. usd, idr, eur)', placeholder: 'idr' },
+      { name: 'amount', type: 'string', required: false, description: 'Amount to convert', placeholder: '1' },
+    ],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/exchange?from=usd&to=idr&amount=1`,
+      response: { status: 200, creator: 'NoyaAPI', result: 15875.5, from: 'usd', to: 'idr', amount: 1, date: '2024-01-01' },
+    },
+  },
+
   {
     id: 'news',
     method: 'GET',
