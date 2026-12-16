@@ -51,7 +51,7 @@ export default function Navigation() {
           className="text-lg font-medium tracking-wide"
           style={{ color: '#000' }}
         >
-          RyodevAPI
+          NoyaAPI
         </Link>
 
         {/* Desktop Nav */}

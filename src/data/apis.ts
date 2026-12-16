@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  apis.ts — File konfigurasi API RyodevAPI
+ *  apis.ts — File konfigurasi API NoyaAPI
  * ============================================================
  *  Cara nambahin endpoint baru:
  *  1. Tambah object baru ke array `endpoints` di bawah
@@ -49,7 +49,7 @@ export const endpoints: Endpoint[] = [
       request: `GET https://api.ryodev.my.id/api/gemini?text=Explain%20quantum%20computing`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         result: 'Quantum computing is a type of computation that harnesses the principles of quantum mechanics...',
       },
     },
@@ -70,7 +70,7 @@ export const endpoints: Endpoint[] = [
       request: `GET https://api.ryodev.my.id/api/gpt?text=Write%20a%20poem`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         result: 'In the twilight of a thousand dreams, where stars collide in silent streams...',
       },
     },
@@ -93,7 +93,7 @@ export const endpoints: Endpoint[] = [
       request: `GET https://api.ryodev.my.id/api/qr?text=https://ryodev.my.id`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         result: 'data:image/png;base64,...',
       },
     },
@@ -112,7 +112,7 @@ export const endpoints: Endpoint[] = [
       request: `POST https://api.ryodev.my.id/api/upload\nContent-Type: multipart/form-data\n\nfile=<image file>`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         result: 'https://tmpfiles.org/dl/abc123/image.jpg',
       },
     },
@@ -133,7 +133,7 @@ export const endpoints: Endpoint[] = [
       request: `GET https://api.ryodev.my.id/api/brat?text=brat%20summer`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         result: 'data:image/svg+xml;base64,...',
       },
     },
@@ -152,7 +152,7 @@ export const endpoints: Endpoint[] = [
       request: `GET https://api.ryodev.my.id/api/remini?url=https://example.com/photo.jpg`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         result: 'https://storage.remini.ai/enhanced/photo_hd.jpg',
       },
     },
@@ -175,7 +175,7 @@ export const endpoints: Endpoint[] = [
       request: `GET https://api.ryodev.my.id/api/summarize?url=https://news.com/artikel`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         url: 'https://news.com/artikel',
         result: '- Artikel ini membahas tentang perkembangan AI terbaru...',
       },
@@ -199,7 +199,7 @@ export const endpoints: Endpoint[] = [
       request: `GET https://api.ryodev.my.id/api/translator?text=Hello%20world&to=id`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         from: 'auto',
         to: 'id',
         original: 'Hello world',
@@ -225,7 +225,7 @@ export const endpoints: Endpoint[] = [
       request: `GET https://api.ryodev.my.id/api/anime?q=Monkey%20D.%20Luffy`,
       response: {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         result: {
           name: 'Monkey D. Luffy',
           anime: 'One Piece',
@@ -248,7 +248,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'url', type: 'string', required: true, description: 'TikTok video URL', placeholder: 'https://www.tiktok.com/@user/video/123' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/tiktok?url=https://www.tiktok.com/@user/video/123`,
-      response: { status: 200, creator: 'RyodevAPI', result: { title: 'Video title', play: 'https://...mp4', hdplay: 'https://...mp4' } },
+      response: { status: 200, creator: 'NoyaAPI', result: { title: 'Video title', play: 'https://...mp4', hdplay: 'https://...mp4' } },
     },
   },
   {
@@ -262,7 +262,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'url', type: 'string', required: true, description: 'Instagram URL', placeholder: 'https://www.instagram.com/reel/ABC' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/instagram?url=https://www.instagram.com/reel/ABC`,
-      response: { status: 200, creator: 'RyodevAPI', result: [{ url: 'https://...mp4', type: 'video' }] },
+      response: { status: 200, creator: 'NoyaAPI', result: [{ url: 'https://...mp4', type: 'video' }] },
     },
   },
   {
@@ -276,7 +276,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'url', type: 'string', required: true, description: 'YouTube URL or video ID', placeholder: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/youtube?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ`,
-      response: { status: 200, creator: 'RyodevAPI', result: { title: 'Never Gonna Give You Up', thumbnail: 'https://...' } },
+      response: { status: 200, creator: 'NoyaAPI', result: { title: 'Never Gonna Give You Up', thumbnail: 'https://...' } },
     },
   },
   {
@@ -290,7 +290,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'url', type: 'string', required: true, description: 'Facebook video URL', placeholder: 'https://www.facebook.com/watch/?v=123' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/facebook?url=https://www.facebook.com/watch/?v=123`,
-      response: { status: 200, creator: 'RyodevAPI', result: { hd: 'https://...mp4', sd: 'https://...mp4' } },
+      response: { status: 200, creator: 'NoyaAPI', result: { hd: 'https://...mp4', sd: 'https://...mp4' } },
     },
   },
   {
@@ -304,7 +304,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'url', type: 'string', required: true, description: 'Tweet URL', placeholder: 'https://x.com/jack/status/20' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/twitter?url=https://x.com/jack/status/20`,
-      response: { status: 200, creator: 'RyodevAPI', result: { text: 'just setting up my twttr', author: { name: 'jack', screen_name: 'jack' }, photos: [], videos: [] } },
+      response: { status: 200, creator: 'NoyaAPI', result: { text: 'just setting up my twttr', author: { name: 'jack', screen_name: 'jack' }, photos: [], videos: [] } },
     },
   },
   {
@@ -318,7 +318,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'url', type: 'string', required: true, description: 'Spotify track/album/playlist URL', placeholder: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/spotify?url=https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT`,
-      response: { status: 200, creator: 'RyodevAPI', result: { title: 'Never Gonna Give You Up', artist: 'Rick Astley', thumbnail_url: 'https://...' } },
+      response: { status: 200, creator: 'NoyaAPI', result: { title: 'Never Gonna Give You Up', artist: 'Rick Astley', thumbnail_url: 'https://...' } },
     },
   },
   // ── Islamic ────────────────────────────────────────────────
@@ -336,7 +336,7 @@ export const endpoints: Endpoint[] = [
     ],
     example: {
       request: `GET https://api.ryodev.my.id/api/quran?surah=1&ayah=5`,
-      response: { status: 200, creator: 'RyodevAPI', result: { text: 'إِيَّاكَ نَعْبُدُ', translation: 'Hanya Engkaulah...' } },
+      response: { status: 200, creator: 'NoyaAPI', result: { text: 'إِيَّاكَ نَعْبُدُ', translation: 'Hanya Engkaulah...' } },
     },
   },
   {
@@ -353,7 +353,7 @@ export const endpoints: Endpoint[] = [
     ],
     example: {
       request: `GET https://api.ryodev.my.id/api/hadith?book=bukhari&number=1`,
-      response: { status: 200, creator: 'RyodevAPI', result: { arab: '...', indonesian: '...' } },
+      response: { status: 200, creator: 'NoyaAPI', result: { arab: '...', indonesian: '...' } },
     },
   },
 
@@ -369,7 +369,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'city', type: 'string', required: true, description: 'City name', placeholder: 'Jakarta' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/weather?city=Jakarta`,
-      response: { status: 200, creator: 'RyodevAPI', result: { city: 'Jakarta', current: { temperature_2m: 30 } } },
+      response: { status: 200, creator: 'NoyaAPI', result: { city: 'Jakarta', current: { temperature_2m: 30 } } },
     },
   },
   {
@@ -383,7 +383,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'q', type: 'string', required: false, description: 'Search query', placeholder: 'teknologi' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/news?q=teknologi`,
-      response: { status: 200, creator: 'RyodevAPI', result: [{ title: 'Berita terbaru', url: 'https://...' }] },
+      response: { status: 200, creator: 'NoyaAPI', result: [{ title: 'Berita terbaru', url: 'https://...' }] },
     },
   },
   {
@@ -397,7 +397,7 @@ export const endpoints: Endpoint[] = [
     params: [{ name: 'url', type: 'string', required: true, description: 'Long URL to shorten', placeholder: 'https://example.com/very/long/url' }],
     example: {
       request: `GET https://api.ryodev.my.id/api/shortlink?url=https://example.com`,
-      response: { status: 200, creator: 'RyodevAPI', result: { original: 'https://example.com', short: 'https://is.gd/abc123' } },
+      response: { status: 200, creator: 'NoyaAPI', result: { original: 'https://example.com', short: 'https://is.gd/abc123' } },
     },
   },
 
@@ -417,7 +417,7 @@ export const endpoints: Endpoint[] = [
     ],
     example: {
       request: `GET https://api.ryodev.my.id/api/meme?top=when%20you&bottom=code%20works`,
-      response: { status: 200, creator: 'RyodevAPI', result: 'data:image/png;base64,...' },
+      response: { status: 200, creator: 'NoyaAPI', result: 'data:image/png;base64,...' },
     },
   },
   {
@@ -434,7 +434,7 @@ export const endpoints: Endpoint[] = [
     ],
     example: {
       request: `GET https://api.ryodev.my.id/api/tts?text=Halo%20dunia&lang=id`,
-      response: { status: 200, creator: 'RyodevAPI', result: 'data:audio/mpeg;base64,...' },
+      response: { status: 200, creator: 'NoyaAPI', result: 'data:audio/mpeg;base64,...' },
     },
   },
   {
@@ -452,7 +452,7 @@ export const endpoints: Endpoint[] = [
     ],
     example: {
       request: `GET https://api.ryodev.my.id/api/ai-image?prompt=a%20cute%20cat%20astronaut`,
-      response: { status: 200, creator: 'RyodevAPI', result: 'data:image/jpeg;base64,...' },
+      response: { status: 200, creator: 'NoyaAPI', result: 'data:image/jpeg;base64,...' },
     },
   },
 ];

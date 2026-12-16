@@ -23,7 +23,7 @@ export default function HeroSection() {
     const fullResponse = JSON.stringify(
       {
         status: 200,
-        creator: 'RyodevAPI',
+        creator: 'NoyaAPI',
         result: 'https://cdn.ryodev.my.id/qr/hello.png',
       },
       null,

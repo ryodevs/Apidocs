@@ -40,7 +40,7 @@ export default function Footer() {
               className="text-lg font-medium tracking-wide inline-block mb-4"
               style={{ color: '#000' }}
             >
-              RyodevAPI
+              NoyaAPI
             </Link>
             <p
               className="text-xs leading-relaxed"
@@ -109,7 +109,7 @@ export default function Footer() {
             className="text-[10px] font-medium uppercase tracking-wider"
             style={{ color: '#a0b6cd' }}
           >
-            &copy; 2025 RyodevAPI. All rights reserved.
+            &copy; 2025 NoyaAPI. All rights reserved.
           </p>
           <p
             className="text-[10px] flex items-center gap-1"

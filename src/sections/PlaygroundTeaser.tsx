@@ -29,7 +29,7 @@ print(response.json()['result'])`,
 
 const jsonResponse = {
   status: 200,
-  creator: 'RyodevAPI',
+  creator: 'NoyaAPI',
   result: 'Halo! Ada yang bisa saya bantu? Senang berbincang dengan Anda.',
 };
 

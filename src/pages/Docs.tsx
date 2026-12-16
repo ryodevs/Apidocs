@@ -120,7 +120,7 @@ export default function Docs() {
       if (contentType.includes('image/')) {
         const blob = await res.blob();
         const objectUrl = URL.createObjectURL(blob);
-        const mockData = { status: 200, creator: 'RyodevAPI', result: url };
+        const mockData = { status: 200, creator: 'NoyaAPI', result: url };
         setExecState({ status: 'success', data: mockData, imageUrl: objectUrl, imageType: 'blob' });
         return;
       }
@@ -174,7 +174,7 @@ export default function Docs() {
       >
         <div className="p-6">
           <div className="flex items-center justify-between mb-8 lg:hidden">
-            <Link to="/" className="text-sm font-medium tracking-wide" style={{ color: '#000' }}>RyodevAPI</Link>
+            <Link to="/" className="text-sm font-medium tracking-wide" style={{ color: '#000' }}>NoyaAPI</Link>
             <button onClick={() => setSidebarOpen(false)}><X size={18} /></button>
           </div>
 
@@ -246,7 +246,7 @@ export default function Docs() {
             <Menu size={18} />
             <span className="text-xs font-medium" style={{ color: '#14213d' }}>Menu</span>
           </button>
-          <Link to="/" className="text-sm font-medium" style={{ color: '#000' }}>RyodevAPI Docs</Link>
+          <Link to="/" className="text-sm font-medium" style={{ color: '#000' }}>NoyaAPI Docs</Link>
         </div>
 
         <div className="max-w-[800px] mx-auto px-6 md:px-10 py-12">
@@ -256,7 +256,7 @@ export default function Docs() {
               <p className="text-xs font-medium uppercase tracking-[0.25em] mb-4" style={{ color: '#a0b6cd' }}>Documentation</p>
               <h1 className="text-4xl md:text-5xl font-light mb-6" style={{ color: '#000' }}>Introduction</h1>
               <p className="text-base leading-relaxed mb-10" style={{ color: '#14213d', opacity: 0.7 }}>
-                Welcome to the RyodevAPI documentation. Our API provides a suite of utility endpoints designed to help
+                Welcome to the NoyaAPI documentation. Our API provides a suite of utility endpoints designed to help
                 Indonesian developers build applications faster. All endpoints are free to use and require a simple API key.
               </p>
 
@@ -273,7 +273,7 @@ export default function Docs() {
               <div className="mb-12">
                 <h2 className="text-lg font-medium mb-4" style={{ color: '#000' }}>Response Format</h2>
                 <div className="border p-4 overflow-x-auto" style={{ borderColor: '#e0e0e0', borderRadius: 8, backgroundColor: '#f7f7f7' }}>
-                  <pre className="text-sm font-mono" style={{ color: '#14213d' }}>{`{\n  "status": 200,\n  "creator": "RyodevAPI",\n  "result": "..."\n}`}</pre>
+                  <pre className="text-sm font-mono" style={{ color: '#14213d' }}>{`{\n  "status": 200,\n  "creator": "NoyaAPI",\n  "result": "..."\n}`}</pre>
                 </div>
               </div>
 

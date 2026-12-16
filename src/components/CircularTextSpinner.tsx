@@ -36,7 +36,7 @@ export default function CircularTextSpinner() {
     };
   }, []);
 
-  const text = 'RYODEVAPI \u2022 FREE API SERVICE \u2022 ';
+  const text = 'NOYAAPI \u2022 FREE API SERVICE \u2022 ';
   const chars = text.split('');
 
   return (
