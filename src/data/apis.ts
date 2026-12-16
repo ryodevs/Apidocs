@@ -321,6 +321,57 @@ export const endpoints: Endpoint[] = [
       response: { status: 200, creator: 'NoyaAPI', result: { title: 'Never Gonna Give You Up', artist: 'Rick Astley', thumbnail_url: 'https://...' } },
     },
   },
+  // ── Geolocation ──────────────────────────────────────────────
+  {
+    id: 'geolocation',
+    method: 'GET',
+    path: '/api/geolocation',
+    title: 'Geolocation',
+    category: 'Tools',
+    responseType: 'text',
+    description:
+      'Get geolocation information (country, city, ISP) from an IP address. Defaults to visitor IP if not specified.',
+    params: [{ name: 'ip', type: 'string', required: false, description: 'IP address to lookup. Default: visitor IP', placeholder: '8.8.8.8' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/geolocation?ip=8.8.8.8`,
+      response: { status: 200, creator: 'NoyaAPI', result: { ip: '8.8.8.8', country: 'United States', city: 'Mountain View', ISP: 'Google' } },
+    },
+  },
+
+  // ── URL Metadata ─────────────────────────────────────────────
+  {
+    id: 'metadata',
+    method: 'GET',
+    path: '/api/metadata',
+    title: 'URL Metadata',
+    category: 'Tools',
+    responseType: 'text',
+    description:
+      'Extract title, description, and image from any URL (useful for link previews).',
+    params: [{ name: 'url', type: 'string', required: true, description: 'URL to scrape metadata from', placeholder: 'https://example.com' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/metadata?url=https://ryodev.my.id`,
+      response: { status: 200, creator: 'NoyaAPI', result: { title: 'NoyaAPI', description: 'Free REST API for Indonesian developers', image: '', type: 'website', url: 'https://ryodev.my.id' } },
+    },
+  },
+
+  // ── Pet ────────────────────────────────────────────────────────
+  {
+    id: 'pet',
+    method: 'GET',
+    path: '/api/pet',
+    title: 'Random Pet',
+    category: 'Image Tools',
+    responseType: 'image',
+    description:
+      'Get a random pet image (cat or dog). Useful for cute content or testing image endpoints.',
+    params: [{ name: 'type', type: 'string', required: false, description: 'Pet type: cat or dog', placeholder: 'dog' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/pet?type=dog`,
+      response: { status: 200, creator: 'NoyaAPI', result: 'data:image/png;base64,....' },
+    },
+  },
+
   // ── Islamic ────────────────────────────────────────────────
   {
     id: 'quran',
