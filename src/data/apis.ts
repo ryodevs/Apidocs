@@ -321,18 +321,4 @@ export const endpoints: Endpoint[] = [
     },
   },
 
-  // ── Endpoint yang sudah dihapus dari routing (akan 404) ──────
-  // Endpoint berikut ini sudah DISERAP dari HANDLERS di backend NoyaAPI:
-  // dan kini mengembalikan 404 "Endpoint not found" jika dipanggil:
-  // - ai-image
-  // - anime
-  // - facebook
-  // - gemini
-  // - gpt
-  // - instagram
-  // - summarize
-  // - translator
-  // - tiktok
-  // - weather
-  // - remini
 ];
