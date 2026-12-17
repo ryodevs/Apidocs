@@ -32,91 +32,7 @@ export interface Endpoint {
 }
 
 export const endpoints: Endpoint[] = [
-  // ── AI Assistant ──────────────────────────────────────────
-  {
-    id: 'gemini',
-    method: 'GET',
-    path: '/api/gemini',
-    title: 'AI Chat (Gemini)',
-    category: 'AI Assistant',
-    responseType: 'text',
-    description:
-      'Send a text message to Google Gemini AI and receive a conversational response. Perfect for chatbots, Q&A systems, and content generation.',
-    params: [
-      { name: 'text', type: 'string', required: true, description: 'The message or question to send to the AI', placeholder: 'Explain quantum computing' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/gemini?text=Explain%20quantum%20computing`,
-      response: {
-        status: 200,
-        creator: 'NoyaAPI',
-        result: 'Quantum computing is a type of computation that harnesses the principles of quantum mechanics...',
-      },
-    },
-  },
-  {
-    id: 'gpt',
-    method: 'GET',
-    path: '/api/gpt',
-    title: 'AI Chat (GPT)',
-    category: 'AI Assistant',
-    responseType: 'text',
-    description:
-      'Send a text message to GPT-based AI models and receive a conversational response. Alternative model option with different capabilities.',
-    params: [
-      { name: 'text', type: 'string', required: true, description: 'The message or question to send to the AI', placeholder: 'Write a poem' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/gpt?text=Write%20a%20poem`,
-      response: {
-        status: 200,
-        creator: 'NoyaAPI',
-        result: 'In the twilight of a thousand dreams, where stars collide in silent streams...',
-      },
-    },
-  },
-
   // ── Image Tools ───────────────────────────────────────────
-  {
-    id: 'qr',
-    method: 'GET',
-    path: '/api/qr',
-    title: 'QR Code Generator',
-    category: 'Image Tools',
-    responseType: 'image',
-    description:
-      'Generate a QR code image from any text or URL. Returns a direct link to the generated QR code image.',
-    params: [
-      { name: 'text', type: 'string', required: true, description: 'Text or URL to encode in the QR code', placeholder: 'https://ryodev.my.id' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/qr?text=https://ryodev.my.id`,
-      response: {
-        status: 200,
-        creator: 'NoyaAPI',
-        result: 'data:image/png;base64,...',
-      },
-    },
-  },
-  {
-    id: 'upload',
-    method: 'POST',
-    path: '/api/upload',
-    title: 'Image to URL',
-    category: 'Image Tools',
-    responseType: 'text',
-    description:
-      'Upload an image from your device and receive a permanent shareable URL. Useful as a step before using other image APIs like Remini.',
-    params: [],
-    example: {
-      request: `POST https://api.ryodev.my.id/api/upload\nContent-Type: multipart/form-data\n\nfile=<image file>`,
-      response: {
-        status: 200,
-        creator: 'NoyaAPI',
-        result: 'https://tmpfiles.org/dl/abc123/image.jpg',
-      },
-    },
-  },
   {
     id: 'brat',
     method: 'GET',
@@ -139,319 +55,11 @@ export const endpoints: Endpoint[] = [
     },
   },
   {
-    id: 'remini',
-    method: 'POST',
-    path: '/api/remini',
-    title: 'Image Enhancer (Remini)',
-    category: 'Image Tools',
-    responseType: 'image',
-    description:
-      'Enhance image quality using Remini AI. Automatically improves face detail, background sharpness, and overall image clarity. Upload an image directly from your device.',
-    params: [],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/remini?url=https://example.com/photo.jpg`,
-      response: {
-        status: 200,
-        creator: 'NoyaAPI',
-        result: 'https://storage.remini.ai/enhanced/photo_hd.jpg',
-      },
-    },
-  },
-
-  // ── Tools ────────────────────────────────────────────────
-  {
-    id: 'summarize',
-    method: 'GET',
-    path: '/api/summarize',
-    title: 'Article Summarizer',
-    category: 'Tools',
-    responseType: 'text',
-    description:
-      'Summarize any article or webpage into concise key points using Gemini AI. Pass a URL and receive a short summary in Indonesian.',
-    params: [
-      { name: 'url', type: 'string', required: true, description: 'URL of the article or webpage to summarize', placeholder: 'https://news.com/artikel' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/summarize?url=https://news.com/artikel`,
-      response: {
-        status: 200,
-        creator: 'NoyaAPI',
-        url: 'https://news.com/artikel',
-        result: '- Artikel ini membahas tentang perkembangan AI terbaru...',
-      },
-    },
-  },
-  {
-    id: 'translator',
-    method: 'GET',
-    path: '/api/translator',
-    title: 'Translator',
-    category: 'Tools',
-    responseType: 'text',
-    description:
-      'Translate text between languages using Gemini AI. Supports auto-detection of source language. Available languages: id, en, ja, ko, zh, ar, fr, de, es, pt, ru, it, th, vi, ms.',
-    params: [
-      { name: 'text', type: 'string', required: true, description: 'Text to translate', placeholder: 'Hello, how are you?' },
-      { name: 'to', type: 'string', required: true, description: 'Target language code (e.g. id, en, ja, ko)', placeholder: 'id' },
-      { name: 'from', type: 'string', required: false, description: 'Source language code. Default: auto-detect', placeholder: 'en' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/translator?text=Hello%20world&to=id`,
-      response: {
-        status: 200,
-        creator: 'NoyaAPI',
-        from: 'auto',
-        to: 'id',
-        original: 'Hello world',
-        result: 'Halo dunia',
-      },
-    },
-  },
-
-  // ── Anime Database ────────────────────────────────────────
-  {
-    id: 'anime',
-    method: 'GET',
-    path: '/api/anime',
-    title: 'Anime Search',
-    category: 'Anime Database',
-    responseType: 'text',
-    description:
-      'Search for anime characters and retrieve detailed information including name, description, anime appearances, and image.',
-    params: [
-      { name: 'q', type: 'string', required: true, description: 'Character name or search query', placeholder: 'Monkey D. Luffy' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/anime?q=Monkey%20D.%20Luffy`,
-      response: {
-        status: 200,
-        creator: 'NoyaAPI',
-        result: {
-          name: 'Monkey D. Luffy',
-          anime: 'One Piece',
-          description: 'Captain of the Straw Hat Pirates, aims to become the Pirate King.',
-          image: 'https://cdn.myanimelist.net/images/characters/9/310307.jpg',
-        },
-      },
-    },
-  },
-
-  // ── Downloader ───────────────────────────────────────────
-  {
-    id: 'tiktok',
-    method: 'GET',
-    path: '/api/tiktok',
-    title: 'TikTok Downloader',
-    category: 'Downloader',
-    responseType: 'text',
-    description: 'Download TikTok video without watermark. Returns HD play URL, cover and author info.',
-    params: [{ name: 'url', type: 'string', required: true, description: 'TikTok video URL', placeholder: 'https://www.tiktok.com/@user/video/123' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/tiktok?url=https://www.tiktok.com/@user/video/123`,
-      response: { status: 200, creator: 'NoyaAPI', result: { title: 'Video title', play: 'https://...mp4', hdplay: 'https://...mp4' } },
-    },
-  },
-  {
-    id: 'instagram',
-    method: 'GET',
-    path: '/api/instagram',
-    title: 'Instagram Downloader',
-    category: 'Downloader',
-    responseType: 'text',
-    description: 'Download Instagram reels, posts and stories. Returns media URLs.',
-    params: [{ name: 'url', type: 'string', required: true, description: 'Instagram URL', placeholder: 'https://www.instagram.com/reel/ABC' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/instagram?url=https://www.instagram.com/reel/ABC`,
-      response: { status: 200, creator: 'NoyaAPI', result: [{ url: 'https://...mp4', type: 'video' }] },
-    },
-  },
-  {
-    id: 'youtube',
-    method: 'GET',
-    path: '/api/youtube',
-    title: 'YouTube Downloader',
-    category: 'Downloader',
-    responseType: 'text',
-    description: 'Get YouTube video metadata and download links. Supports shorts and regular videos.',
-    params: [{ name: 'url', type: 'string', required: true, description: 'YouTube URL or video ID', placeholder: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/youtube?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ`,
-      response: { status: 200, creator: 'NoyaAPI', result: { title: 'Never Gonna Give You Up', thumbnail: 'https://...' } },
-    },
-  },
-  {
-    id: 'facebook',
-    method: 'GET',
-    path: '/api/facebook',
-    title: 'Facebook Downloader',
-    category: 'Downloader',
-    responseType: 'text',
-    description: 'Download Facebook videos. Returns HD and SD URLs.',
-    params: [{ name: 'url', type: 'string', required: true, description: 'Facebook video URL', placeholder: 'https://www.facebook.com/watch/?v=123' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/facebook?url=https://www.facebook.com/watch/?v=123`,
-      response: { status: 200, creator: 'NoyaAPI', result: { hd: 'https://...mp4', sd: 'https://...mp4' } },
-    },
-  },
-  {
-    id: 'twitter',
-    method: 'GET',
-    path: '/api/twitter',
-    title: 'Twitter / X Downloader',
-    category: 'Downloader',
-    responseType: 'text',
-    description: 'Fetch tweet data and download media (photos and videos) from Twitter/X posts. Supports both twitter.com and x.com URLs.',
-    params: [{ name: 'url', type: 'string', required: true, description: 'Tweet URL', placeholder: 'https://x.com/jack/status/20' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/twitter?url=https://x.com/jack/status/20`,
-      response: { status: 200, creator: 'NoyaAPI', result: { text: 'just setting up my twttr', author: { name: 'jack', screen_name: 'jack' }, photos: [], videos: [] } },
-    },
-  },
-  {
-    id: 'spotify',
-    method: 'GET',
-    path: '/api/spotify',
-    title: 'Spotify Info',
-    category: 'Downloader',
-    responseType: 'text',
-    description: 'Get Spotify track metadata (title, artist, thumbnail, embed) from a Spotify URL. Uses public oEmbed, no API key required.',
-    params: [{ name: 'url', type: 'string', required: true, description: 'Spotify track/album/playlist URL', placeholder: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/spotify?url=https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT`,
-      response: { status: 200, creator: 'NoyaAPI', result: { title: 'Never Gonna Give You Up', artist: 'Rick Astley', thumbnail_url: 'https://...' } },
-    },
-  },
-  // ── Geolocation ──────────────────────────────────────────────
-  {
-    id: 'geolocation',
-    method: 'GET',
-    path: '/api/geolocation',
-    title: 'Geolocation',
-    category: 'Tools',
-    responseType: 'text',
-    description:
-      'Get geolocation information (country, city, ISP) from an IP address. Defaults to visitor IP if not specified.',
-    params: [{ name: 'ip', type: 'string', required: false, description: 'IP address to lookup. Default: visitor IP', placeholder: '8.8.8.8' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/geolocation?ip=8.8.8.8`,
-      response: { status: 200, creator: 'NoyaAPI', result: { ip: '8.8.8.8', country: 'United States', city: 'Mountain View', ISP: 'Google' } },
-    },
-  },
-
-  // ── URL Metadata ─────────────────────────────────────────────
-  {
-    id: 'metadata',
-    method: 'GET',
-    path: '/api/metadata',
-    title: 'URL Metadata',
-    category: 'Tools',
-    responseType: 'text',
-    description:
-      'Extract title, description, and image from any URL (useful for link previews).',
-    params: [{ name: 'url', type: 'string', required: true, description: 'URL to scrape metadata from', placeholder: 'https://example.com' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/metadata?url=https://ryodev.my.id`,
-      response: { status: 200, creator: 'NoyaAPI', result: { title: 'NoyaAPI', description: 'Free REST API for Indonesian developers', image: '', type: 'website', url: 'https://ryodev.my.id' } },
-    },
-  },
-
-  // ── Pet ────────────────────────────────────────────────────────
-  {
-    id: 'pet',
-    method: 'GET',
-    path: '/api/pet',
-    title: 'Random Pet',
-    category: 'Image Tools',
-    responseType: 'image',
-    description:
-      'Get a random pet image (cat or dog). Useful for cute content or testing image endpoints.',
-    params: [{ name: 'type', type: 'string', required: false, description: 'Pet type: cat or dog', placeholder: 'dog' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/pet?type=dog`,
-      response: { status: 200, creator: 'NoyaAPI', result: 'data:image/png;base64,....' },
-    },
-  },
-
-  // ── Islamic ────────────────────────────────────────────────
-  {
-    id: 'quran',
-    method: 'GET',
-    path: '/api/quran',
-    title: 'Al-Quran',
-    category: 'Islamic',
-    responseType: 'text',
-    description: 'Get Quran chapter info or specific ayah with translation and audio. Use surah (1-114) and optional ayah.',
-    params: [
-      { name: 'surah', type: 'string', required: true, description: 'Surah number 1-114', placeholder: '1' },
-      { name: 'ayah', type: 'string', required: false, description: 'Ayah number (empty = surah info)', placeholder: '5' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/quran?surah=1&ayah=5`,
-      response: { status: 200, creator: 'NoyaAPI', result: { text: 'إِيَّاكَ نَعْبُدُ', translation: 'Hanya Engkaulah...' } },
-    },
-  },
-  {
-    id: 'hadith',
-    method: 'GET',
-    path: '/api/hadith',
-    title: 'Hadith',
-    category: 'Islamic',
-    responseType: 'text',
-    description: 'Get hadith by book and number. Books: bukhari, muslim, abu-daud, tirmidzi, nasai, ibn-majah, ahmad.',
-    params: [
-      { name: 'book', type: 'string', required: false, description: 'Hadith book', placeholder: 'bukhari' },
-      { name: 'number', type: 'string', required: false, description: 'Hadith number', placeholder: '1' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/hadith?book=bukhari&number=1`,
-      response: { status: 200, creator: 'NoyaAPI', result: { arab: '...', indonesian: '...' } },
-    },
-  },
-
-  // ── Tools Extended ───────────────────────────────────────
-  {
-    id: 'weather',
-    method: 'GET',
-    path: '/api/weather',
-    title: 'Weather Forecast',
-    category: 'Tools',
-    responseType: 'text',
-    description: 'Get current weather and 7-day forecast for any city using Open-Meteo. No API key required.',
-    params: [{ name: 'city', type: 'string', required: true, description: 'City name', placeholder: 'Jakarta' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/weather?city=Jakarta`,
-      response: { status: 200, creator: 'NoyaAPI', result: { city: 'Jakarta', current: { temperature_2m: 30 } } },
-    },
-  },
-
-  // ── Exchange ───────────────────────────────────────────────
-  {
-    id: 'exchange',
-    method: 'GET',
-    path: '/api/exchange',
-    title: 'Currency Exchange',
-    category: 'Tools',
-    responseType: 'text',
-    description:
-      'Convert between different currencies using exchangerate.host. Free, no API key required.',
-    params: [
-      { name: 'from', type: 'string', required: true, description: 'Source currency code (e.g. usd, idr, eur)', placeholder: 'usd' },
-      { name: 'to', type: 'string', required: true, description: 'Target currency code (e.g. usd, idr, eur)', placeholder: 'idr' },
-      { name: 'amount', type: 'string', required: false, description: 'Amount to convert', placeholder: '1' },
-    ],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/exchange?from=usd&to=idr&amount=1`,
-      response: { status: 200, creator: 'NoyaAPI', result: 15875.5, from: 'usd', to: 'idr', amount: 1, date: '2024-01-01' },
-    },
-  },
-
-  // ── Font Generator ───────────────────────────────────────────
-  {
     id: 'font',
     method: 'GET',
     path: '/api/font',
     title: 'Font Generator',
-    category: 'Tools',
+    category: 'Image Tools',
     responseType: 'text',
     description:
       'Convert text to different Unicode font styles (script, bold, normal). Perfect for social media bios, captions, and creative text.',
@@ -461,40 +69,9 @@ export const endpoints: Endpoint[] = [
     ],
     example: {
       request: `GET https://api.ryodev.my.id/api/font?text=Hello%20World&style=script`,
-      response: { status: 200, creator: 'NoyaAPI', result: '𝓗𝓮𝓵𝓵𝓸 𝓦𝓸𝓻𝓵𝓭', style: 'script', original: 'Hello World' },
+      response: { status: 200, creator: 'NoyaAPI', result: '𝗛𝗲𝗹𝗹𝗼 𝗪𝗼𝗿𝗹𝗱', style: 'script', original: 'Hello World' },
     },
   },
-
-  {
-    id: 'news',
-    method: 'GET',
-    path: '/api/news',
-    title: 'News Search',
-    category: 'Tools',
-    responseType: 'text',
-    description: 'Search latest news by keyword. Returns Indonesian news or HackerNews fallback.',
-    params: [{ name: 'q', type: 'string', required: false, description: 'Search query', placeholder: 'teknologi' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/news?q=teknologi`,
-      response: { status: 200, creator: 'NoyaAPI', result: [{ title: 'Berita terbaru', url: 'https://...' }] },
-    },
-  },
-  {
-    id: 'shortlink',
-    method: 'GET',
-    path: '/api/shortlink',
-    title: 'URL Shortener',
-    category: 'Tools',
-    responseType: 'text',
-    description: 'Shorten any long URL using is.gd and tinyurl fallback. Returns short URL.',
-    params: [{ name: 'url', type: 'string', required: true, description: 'Long URL to shorten', placeholder: 'https://example.com/very/long/url' }],
-    example: {
-      request: `GET https://api.ryodev.my.id/api/shortlink?url=https://example.com`,
-      response: { status: 200, creator: 'NoyaAPI', result: { original: 'https://example.com', short: 'https://is.gd/abc123' } },
-    },
-  },
-
-  // ── Image / Audio / AI ───────────────────────────────────
   {
     id: 'meme',
     method: 'GET',
@@ -514,6 +91,177 @@ export const endpoints: Endpoint[] = [
     },
   },
   {
+    id: 'pet',
+    method: 'GET',
+    path: '/api/pet',
+    title: 'Random Pet',
+    category: 'Image Tools',
+    responseType: 'image',
+    description:
+      'Get a random pet image (cat or dog). Useful for cute content or testing image endpoints.',
+    params: [{ name: 'type', type: 'string', required: false, description: 'Pet type: cat or dog', placeholder: 'dog' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/pet?type=dog`,
+      response: { status: 200, creator: 'NoyaAPI', result: 'data:image/png;base64,....' },
+    },
+  },
+
+  // ── Tools ────────────────────────────────────────────────
+  {
+    id: 'exchange',
+    method: 'GET',
+    path: '/api/exchange',
+    title: 'Currency Exchange',
+    category: 'Tools',
+    responseType: 'text',
+    description:
+      'Convert between different currencies. Uses open.er-api.com (free, no API key required). Formerly exchangerate.host.',
+    params: [
+      { name: 'from', type: 'string', required: true, description: 'Source currency code (e.g. usd, idr, eur)', placeholder: 'usd' },
+      { name: 'to', type: 'string', required: true, description: 'Target currency code (e.g. usd, idr, eur)', placeholder: 'idr' },
+      { name: 'amount', type: 'string', required: false, description: 'Amount to convert', placeholder: '1' },
+    ],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/exchange?from=usd&to=idr&amount=1`,
+      response: { status: 200, creator: 'NoyaAPI', result: 18392.3963, from: 'usd', to: 'idr', amount: 1, date: 'Thu, 17 Dec 2026 00:02:32 +0000' },
+    },
+  },
+  {
+    id: 'geolocation',
+    method: 'GET',
+    path: '/api/geolocation',
+    title: 'Geolocation',
+    category: 'Tools',
+    responseType: 'text',
+    description:
+      'Get geolocation information (country, city, ISP) from an IP address. Defaults to visitor IP if not specified.',
+    params: [{ name: 'ip', type: 'string', required: false, description: 'IP address to lookup. Default: visitor IP', placeholder: '8.8.8.8' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/geolocation?ip=8.8.8.8`,
+      response: { status: 200, creator: 'NoyaAPI', result: { ip: '8.8.8.8', country: 'United States', region: 'Virginia', city: 'Ashburn', lat: 39.03, lon: -77.5, isp: 'Google LLC', timezone: 'America/New_York' } },
+    },
+  },
+  {
+    id: 'hadith',
+    method: 'GET',
+    path: '/api/hadith',
+    title: 'Hadith',
+    category: 'Islamic',
+    responseType: 'text',
+    description: 'Get hadith by book and number. Books: bukhari, muslim, abu-daud, tirmidzi, nasai, ibn-majah, ahmad.',
+    params: [
+      { name: 'book', type: 'string', required: false, description: 'Hadith book', placeholder: 'bukhari' },
+      { name: 'number', type: 'string', required: false, description: 'Hadith number', placeholder: '1' },
+    ],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/hadith?book=bukhari&number=1`,
+      response: { status: 200, creator: 'NoyaAPI', result: { book: 'bukhari', number: '1', arab: 'Narrated \'Umar bin Al-Khattab: I heard Allah\'s Messenger (ﷺ) saying, "The reward of deeds depends upon the intentions', indonesian: 'Bal amaliya biiniyat." } },
+    },
+  },
+  {
+    id: 'metadata',
+    method: 'GET',
+    path: '/api/metadata',
+    title: 'URL Metadata',
+    category: 'Tools',
+    responseType: 'text',
+    description:
+      'Extract title, description, and image from any URL (useful for link previews).',
+    params: [{ name: 'url', type: 'string', required: true, description: 'URL to scrape metadata from', placeholder: 'https://example.com' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/metadata?url=https://example.com`,
+      response: { status: 200, creator: 'NoyaAPI', result: { title: 'Example Domain', description: '', image: '', type: '', url: 'https://example.com' } },
+    },
+  },
+  {
+    id: 'news',
+    method: 'GET',
+    path: '/api/news',
+    title: 'News Search',
+    category: 'Tools',
+    responseType: 'text',
+    description: 'Search latest news by keyword. Returns Indonesian news or HackerNews fallback.',
+    params: [{ name: 'q', type: 'string', required: false, description: 'Search query', placeholder: 'teknologi' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/news?q=teknologi`,
+      response: { status: 200, creator: 'NoyaAPI', result: [{ title: 'AirNav Indonesia perkuat lalu lintas penerbangan jelang nataru', link: 'https://www.antaranews.com/berita/5925923/airnav-indonesia-perkuat-lalu-lintas-penerbangan-jelang-nataru', points: 0, author: 'Antara' }] },
+    },
+  },
+  {
+    id: 'proxy',
+    method: 'GET',
+    path: '/api/proxy',
+    title: 'Proxy',
+    category: 'Tools',
+    responseType: 'text',
+    description:
+      'Proxy endpoint that fetches any URL with custom headers. Useful for bypassing CORS or accessing remote resources.',
+    params: [{ name: 'url', type: 'string', required: true, description: 'URL to proxy', placeholder: 'https://example.com' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/proxy?url=https://example.com/favicon.ico`,
+      response: { status: 200, creator: 'NoyaAPI', result: 'data:... (buffer contents)' },
+    },
+  },
+  {
+    id: 'qr',
+    method: 'GET',
+    path: '/api/qr',
+    title: 'QR Code Generator',
+    category: 'Image Tools',
+    responseType: 'image',
+    description: 'Generate a QR code image from any text or URL. Returns a direct link to the generated QR code image.',
+    params: [{ name: 'text', type: 'string', required: true, description: 'Text or URL to encode in the QR code', placeholder: 'https://ryodev.my.id' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/qr?text=https://ryodev.my.id`,
+      response: { status: 200, creator: 'NoyaAPI', result: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsAQMAAABDsxw2AAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABOElEQVRoge3avRGDMAwFYOVcuGSEjMJoMF' },
+    },
+  },
+  {
+    id: 'quran',
+    method: 'GET',
+    path: '/api/quran',
+    title: 'Al-Quran',
+    category: 'Islamic',
+    responseType: 'text',
+    description: 'Get Quran chapter info or specific ayah with translation and audio. Use surah (1-114) and optional ayah.',
+    params: [
+      { name: 'surah', type: 'string', required: true, description: 'Surah number 1-114', placeholder: '1' },
+      { name: 'ayah', type: 'string', required: false, description: 'Ayah number (empty = surah info)', placeholder: '5' },
+    ],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/quran?surah=1&ayah=1`,
+      response: { status: 200, creator: 'NoyaAPI', result: { surah: 1, ayah: 1, text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', translation: 'Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.', audio: 'https://api.ryodev.my.id/api/quran?surah=1' } },
+    },
+  },
+  {
+    id: 'shortlink',
+    method: 'GET',
+    path: '/api/shortlink',
+    title: 'URL Shortener',
+    category: 'Tools',
+    responseType: 'text',
+    description: 'Shorten any long URL using is.gd and tinyurl fallback. Returns short URL.',
+    params: [{ name: 'url', type: 'string', required: true, description: 'Long URL to shorten', placeholder: 'https://example.com/very/long/url' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/shortlink?url=https://example.com`,
+      response: { status: 200, creator: 'NoyaAPI', result: { original: 'https://example.com', short: 'https://tinyurl.com/peakb' } },
+    },
+  },
+  {
+    id: 'spotify',
+    method: 'GET',
+    path: '/api/spotify',
+    title: 'Spotify Info',
+    category: 'Downloader',
+    responseType: 'text',
+    description: 'Get Spotify track metadata (title, artist, thumbnail, embed) from a Spotify URL. Uses public oEmbed, no API key required.',
+    params: [{ name: 'url', type: 'string', required: true, description: 'Spotify track/album/playlist URL', placeholder: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/spotify?url=https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT`,
+      response: { status: 200, creator: 'NoyaAPI', result: { id: '4cOdK2wGLETKBW3PvgPWqT', url: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT', type: 'rich', title: 'Never Gonna Give You Up', provider_name: 'Spotify', provider_url: 'https://open.spotify.com', thumbnail_url: 'https://i.scdn.co/image/ab67656300002095635716bb3066a512d05b55f3751a4dd8ea75a', thumbnail_width: 300, thumbnail_height: 300, width: null, height: null, html: null } },
+    },
+  },
+  {
     id: 'tts',
     method: 'GET',
     path: '/api/tts',
@@ -527,25 +275,64 @@ export const endpoints: Endpoint[] = [
     ],
     example: {
       request: `GET https://api.ryodev.my.id/api/tts?text=Halo%20dunia&lang=id`,
-      response: { status: 200, creator: 'NoyaAPI', result: 'data:audio/mpeg;base64,...' },
+      response: { status: 200, creator: 'NoyaAPI', result: 'data:audio/mpeg;base64,//OExAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
     },
   },
   {
-    id: 'ai-image',
+    id: 'twitter',
     method: 'GET',
-    path: '/api/ai-image',
-    title: 'AI Image Generator',
-    category: 'AI Assistant',
-    responseType: 'image',
-    description: 'Generate image from text prompt using Pollinations AI. No API key required.',
-    params: [
-      { name: 'prompt', type: 'string', required: true, description: 'Image description', placeholder: 'a cute cat astronaut' },
-      { name: 'width', type: 'string', required: false, description: 'Width px', placeholder: '512' },
-      { name: 'height', type: 'string', required: false, description: 'Height px', placeholder: '512' },
-    ],
+    path: '/api/twitter',
+    title: 'Twitter / X Downloader',
+    category: 'Downloader',
+    responseType: 'text',
+    description: 'Fetch tweet data and download media (photos and videos) from Twitter/X posts. Supports both twitter.com and x.com URLs.',
+    params: [{ name: 'url', type: 'string', required: true, description: 'Tweet URL', placeholder: 'https://x.com/jack/status/20' }],
     example: {
-      request: `GET https://api.ryodev.my.id/api/ai-image?prompt=a%20cute%20cat%20astronaut`,
-      response: { status: 200, creator: 'NoyaAPI', result: 'data:image/jpeg;base64,...' },
+      request: `GET https://api.ryodev.my.id/api/twitter?url=https://x.com/jack/status/20`,
+      response: { status: 200, creator: 'NoyaAPI', result: { id: '20', url: 'https://x.com/jack/status/20', text: 'just setting up my twttr', author: { name: 'jack', screen_name: 'jack', url: 'https://x.com/jack', avatar: null }, replies: 0, retweets: 0, likes: 0, created_at: 'Mon Jan 26 20:19:24 +0000 2009', photos: [], videos: [] } },
     },
   },
+  {
+    id: 'upload',
+    method: 'POST',
+    path: '/api/upload',
+    title: 'Image to URL',
+    category: 'Image Tools',
+    responseType: 'text',
+    description: 'Upload an image from your device and receive a permanent shareable URL. Uses tmpfiles.org and catbox.moe fallbacks.',
+    params: [],
+    example: {
+      request: `POST https://api.ryodev.my.id/api/upload\nContent-Type: multipart/form-data\n\nfile=<image file>`,
+      response: { status: 200, creator: 'NoyaAPI', result: 'https://files.catbox.moe/3b9ocu.txt' },
+    },
+  },
+  {
+    id: 'youtube',
+    method: 'GET',
+    path: '/api/youtube',
+    title: 'YouTube Downloader',
+    category: 'Downloader',
+    responseType: 'text',
+    description: 'Get YouTube video metadata and download links. Supports shorts and regular videos.',
+    params: [{ name: 'url', type: 'string', required: true, description: 'YouTube URL or video ID', placeholder: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' }],
+    example: {
+      request: `GET https://api.ryodev.my.id/api/youtube?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ`,
+      response: { status: 200, creator: 'NoyaAPI', result: { title: 'Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)', author: 'Rick Astley', thumbnail: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg' } },
+    },
+  },
+
+  // ── Endpoint yang sudah dihapus dari routing (akan 404) ──────
+  // Endpoint berikut ini sudah DISERAP dari HANDLERS di backend NoyaAPI:
+  // dan kini mengembalikan 404 "Endpoint not found" jika dipanggil:
+  // - ai-image
+  // - anime
+  // - facebook
+  // - gemini
+  // - gpt
+  // - instagram
+  // - summarize
+  // - translator
+  // - tiktok
+  // - weather
+  // - remini
 ];
